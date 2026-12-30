@@ -1,0 +1,62 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:clipToPadding="false" android:fitsSystemWindows="true"
+    android:scrollbars="none" android:importantForAutofill="noExcludeDescendants">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingHorizontal="20dp" android:paddingVertical="22dp"
+        android:focusableInTouchMode="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageView android:layout_width="46dp" android:layout_height="46dp" android:background="@drawable/tile"
+                android:src="@drawable/mark" android:padding="7dp" android:importantForAccessibility="no"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:layout_marginStart="11dp" android:text="WiFi Check" android:textSize="19sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/wifiState" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingVertical="7dp" android:paddingHorizontal="12dp" android:fontFamily="sans-serif-medium"
+                android:background="@drawable/pill" android:textColor="#006058" android:textSize="13sp"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="25dp" android:text="Kiểm tra Wi-Fi" android:textSize="30sp" android:textStyle="bold"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+            android:text="Nhập tên mạng và mật khẩu để thử kết nối." android:textSize="15sp" android:textColor="#4E6876"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="20dp" android:background="@drawable/card"
+            android:padding="18dp">
+            <TextView style="@style/Label" android:labelFor="@+id/ssid" android:text="Tên Wi-Fi (SSID)"/>
+            <EditText style="@style/Field" android:id="@id/ssid" android:hint="Ví dụ: WiFi nhà tôi"
+                android:drawableStart="@drawable/wifi" android:inputType="textNoSuggestions" android:imeOptions="actionNext|flagNoPersonalizedLearning"/>
+            <TextView style="@style/Label" android:labelFor="@+id/password" android:layout_marginTop="17dp" android:text="Mật khẩu"/>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <EditText style="@style/Field" android:id="@id/password" android:hint="Nhập mật khẩu"
+                    android:inputType="textPassword" android:paddingEnd="52dp" android:drawableStart="@drawable/lock"
+                    android:imeOptions="actionDone|flagNoPersonalizedLearning|flagNoExtractUi"/>
+                <ImageButton android:id="@+id/eye" android:layout_width="48dp" android:layout_height="48dp"
+                    android:layout_gravity="end|center_vertical" android:src="@drawable/eye"
+                    android:background="?android:attr/selectableItemBackgroundBorderless" android:contentDescription="Hiện mật khẩu"/>
+            </FrameLayout>
+            <TextView style="@style/Label" android:layout_marginTop="17dp" android:text="Bảo mật"/>
+            <RadioGroup android:id="@+id/security" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:checkedButton="@+id/wpa2">
+                <RadioButton style="@style/Option" android:id="@id/wpa2" android:text="WPA2" android:layout_marginEnd="5dp"/>
+                <RadioButton style="@style/Option" android:id="@+id/wpa3" android:text="WPA3" android:layout_marginStart="5dp"/>
+            </RadioGroup>
+            <Button style="@style/Action" android:id="@+id/connect" android:text="Kết nối và kiểm tra"/>
+            <Button style="@style/Action" android:id="@+id/extra" android:visibility="gone"
+                android:layout_marginTop="6dp" android:textColor="#006D64" android:background="?android:attr/selectableItemBackground"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:padding="16dp" android:accessibilityLiveRegion="polite">
+            <ImageView android:id="@+id/symbol" android:layout_width="22dp" android:layout_height="22dp" android:importantForAccessibility="no"/>
+            <ProgressBar android:id="@+id/progress" android:layout_width="22dp" android:layout_height="22dp" android:visibility="gone"/>
+            <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:layout_marginStart="11dp">
+                <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/message" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:lineSpacingExtra="2dp" android:textSize="14sp" android:textColor="#3F596A"/>
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:layout_marginTop="18dp" android:textSize="13sp" android:drawableStart="@drawable/shield" android:drawablePadding="6dp"
+            android:textColor="#526C79" android:text="Ứng dụng không lưu mật khẩu."/>
+    </LinearLayout>
+</ScrollView>
